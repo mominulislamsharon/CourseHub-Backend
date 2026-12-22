@@ -4,6 +4,7 @@ import cookieParser from "cookie-parser";
 import notFound from "./middlewares/notFound";
 import globalErrorHandler from "./middlewares/globalErrorHandler";
 import sendResponse from "./uitils/sendResponse";
+import authRouter from "./modules/auth/auth.route";
 
 const app = express();
 
@@ -17,6 +18,8 @@ app.use(
 
 app.use(express.json());
 app.use(cookieParser());
+
+app.use("/api/auth", authRouter);
 
 app.get("/", (req, res) => {
   sendResponse({
