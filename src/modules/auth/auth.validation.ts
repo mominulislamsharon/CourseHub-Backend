@@ -9,3 +9,10 @@ const registerValidationSchema = z.object({
 });
 
 export default registerValidationSchema;
+
+export const loginValidationSchema = z.object({
+  body: z.object({
+    email: z.string().email("Please provide a valid email"),
+    password: z.string().min(1, "Password is required"),
+  }),
+});

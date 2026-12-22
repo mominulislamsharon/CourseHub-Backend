@@ -15,6 +15,19 @@ const register = catchAsync(async (req: Request, res: Response) => {
   });
 });
 
+const login = catchAsync(async (req: Request, res: Response) => {
+  const result = await authService.loginUser(req.body);
+
+  sendResponse({
+    res,
+    statusCode: 200,
+    success: true,
+    message: "Login Successful",
+    data: result,
+  });
+});
+
 export default {
   register,
+  login,
 };

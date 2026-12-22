@@ -1,8 +1,9 @@
 import bcrypt from "bcryptjs";
 import AppError from "../../errors/AppError";
 import User from "../user/user.model";
-import { IRegisterPayload } from "./auth.interface";
+import { ILoginPayload, IRegisterPayload } from "./auth.interface";
 import { USER_ROLE } from "../user/user.interface";
+import jwt from "jsonwebtoken";
 
 const registerUser = async (payload: IRegisterPayload) => {
   const { name, email, password } = payload;
@@ -34,6 +35,57 @@ const registerUser = async (payload: IRegisterPayload) => {
   };
 };
 
+const loginUser = async (payload: ILoginPayload) => {
+  const { email, password } = payload;
+
+  const user = await User.findOne({
+    email: email.toLowerCase().trim(),
+  }).select("+password");
+
+  if (!user || !user.password) {
+    throw new AppError(401, "Invalid email or password");
+  }
+
+  const isPasswordMatched = await bcrypt.compare(password, user.password);
+
+  if (!isPasswordMatched) {
+    throw new AppError(401, "Invalid email or password");
+  }
+
+  if (user.isBlocked) {
+    throw new AppError(403, "Your account has been blocked");
+  }
+
+  const jwtSecret = process.env.JWT_ACCESS_SECRET;
+
+  if (!jwtSecret) {
+    throw new AppError(500, "JWT secret is not configured");
+  }
+
+  const accessToken = jwt.sign(
+    {
+      userId: user._id.toString(),
+      role: user.role,
+    },
+    jwtSecret,
+    {
+      expiresIn: (process.env.JWT_ACCESS_EXPIRES_IN ||
+        "1d") as jwt.SignOptions["expiresIn"],
+    },
+  );
+
+  return {
+    accessToken,
+    user: {
+      id: user.id,
+      name: user.name,
+      email: user.email,
+      role: user.role,
+    },
+  };
+};
+
 export default {
   registerUser,
+  loginUser,
 };
