@@ -1,6 +1,8 @@
 import express from "express";
 import cors from "cors";
 import cookieParser from "cookie-parser";
+import notFound from "./middlewares/notFound";
+import globalErrorHandler from "./middlewares/globalErrorHandler";
 
 const app = express();
 
@@ -21,5 +23,11 @@ app.get("/", (req, res) => {
     message: "CourseHub API is running!",
   });
 });
+
+// not found handler
+app.use(notFound);
+
+// global error handler
+app.use(globalErrorHandler);
 
 export default app;
