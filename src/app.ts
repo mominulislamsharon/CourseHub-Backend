@@ -3,6 +3,7 @@ import cors from "cors";
 import cookieParser from "cookie-parser";
 import notFound from "./middlewares/notFound";
 import globalErrorHandler from "./middlewares/globalErrorHandler";
+import sendResponse from "./uitils/sendResponse";
 
 const app = express();
 
@@ -18,7 +19,9 @@ app.use(express.json());
 app.use(cookieParser());
 
 app.get("/", (req, res) => {
-  res.status(200).json({
+  sendResponse({
+    res,
+    statusCode: 200,
     success: true,
     message: "CourseHub API is running!",
   });
