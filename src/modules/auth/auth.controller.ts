@@ -63,9 +63,31 @@ const logOut = catchAsync(async (req: Request, res: Response) => {
   });
 });
 
+const googleLogin = catchAsync(async (req: Request, res: Response) => {
+  const result = await authService.googleLoginUser(req.body.credential);
+
+  res.cookie("accessToken", result.accessToken, {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+    maxAge: 72 * 60 * 60 * 1000,
+  });
+
+  sendResponse({
+    res,
+    statusCode: 200,
+    success: true,
+    message: "Google login successful",
+    data: {
+      user: result.user,
+    },
+  });
+});
+
 export default {
   register,
   login,
   getMe,
-  logOut
+  logOut,
+  googleLogin,
 };
