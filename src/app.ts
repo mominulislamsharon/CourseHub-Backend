@@ -7,6 +7,7 @@ import sendResponse from "./uitils/sendResponse";
 import authRouter from "./modules/auth/auth.route";
 import protectedRouter from "./routes/protected.route";
 import roleTestRouter from "./routes/roleTest.route";
+import adminRouter from "./modules/admin/admin.route";
 
 const app = express();
 
@@ -22,8 +23,9 @@ app.use(express.json());
 app.use(cookieParser());
 
 app.use("/api/auth", authRouter);
-app.use("/api", protectedRouter)
+app.use("/api", protectedRouter);
 app.use("/api/role-test", roleTestRouter);
+app.use("/api/admin", adminRouter);
 
 app.get("/", (req, res) => {
   sendResponse({
