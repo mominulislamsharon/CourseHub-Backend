@@ -27,7 +27,20 @@ const login = catchAsync(async (req: Request, res: Response) => {
   });
 });
 
+const getMe = catchAsync(async (req: Request, res: Response) => {
+  const result = await authService.getMe(req.user!.userId);
+
+  sendResponse({
+    res,
+    statusCode: 200,
+    success: true,
+    message: "User profile retrieved successfully",
+    data: result,
+  });
+});
+
 export default {
   register,
   login,
+  getMe,
 };

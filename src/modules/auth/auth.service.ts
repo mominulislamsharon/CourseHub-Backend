@@ -85,7 +85,29 @@ const loginUser = async (payload: ILoginPayload) => {
   };
 };
 
+const getMe = async (userId: string) => {
+  const user = await User.findById(userId);
+
+  if (!user) {
+    throw new AppError(404, "User not found");
+  }
+
+  if (user.isBlocked) {
+    throw new AppError(403, "Your account has been blocked");
+  }
+
+  return {
+    id: user._id,
+    name: user.name,
+    email: user.email,
+    role: user.role,
+    isBlocked: user.isBlocked,
+    profileImage: user.profileImage,
+  };
+};
+
 export default {
   registerUser,
   loginUser,
+  getMe,
 };

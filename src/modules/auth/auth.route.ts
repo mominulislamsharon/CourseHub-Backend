@@ -4,6 +4,7 @@ import registerValidationSchema, {
   loginValidationSchema,
 } from "./auth.validation";
 import authController from "./auth.controller";
+import authMiddlware from "../../middlewares/auth.middlwares";
 
 const router = Router();
 
@@ -18,5 +19,7 @@ router.post(
   validateRequest(loginValidationSchema),
   authController.login,
 );
+
+router.get("/me", authMiddlware, authController.getMe);
 
 export default router;
