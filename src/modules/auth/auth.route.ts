@@ -22,4 +22,6 @@ router.post(
 
 router.get("/me", authMiddlware, authController.getMe);
 
+router.post("/logout", authMiddlware, authController.logOut);
+
 export default router;

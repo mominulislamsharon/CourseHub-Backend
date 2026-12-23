@@ -48,8 +48,24 @@ const getMe = catchAsync(async (req: Request, res: Response) => {
   });
 });
 
+const logOut = catchAsync(async (req: Request, res: Response) => {
+  res.clearCookie("accessToken", {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+  });
+
+  sendResponse({
+    res,
+    statusCode: 200,
+    success: true,
+    message: "Logout successful",
+  });
+});
+
 export default {
   register,
   login,
   getMe,
+  logOut
 };
