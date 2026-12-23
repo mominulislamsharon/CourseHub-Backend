@@ -18,12 +18,21 @@ const register = catchAsync(async (req: Request, res: Response) => {
 const login = catchAsync(async (req: Request, res: Response) => {
   const result = await authService.loginUser(req.body);
 
+  res.cookie("accessToken", result.accessToken, {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+    maxAge: 72 * 60 * 60 * 1000,
+  });
+
   sendResponse({
     res,
     statusCode: 200,
     success: true,
     message: "Login Successful",
-    data: result,
+    data: {
+      user: result.user,
+    },
   });
 });
 
