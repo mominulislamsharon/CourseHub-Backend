@@ -6,11 +6,27 @@ import validateRequest from "../../middlewares/validateRequest";
 import {
   courseIdValidationSchema,
   createCourseValidationSchema,
+  getAllCoursesValidationSchema,
   updateCourseValidationSchema,
 } from "./course.validation";
 import courseController from "./course.controller";
 
 const router = Router();
+
+// public course
+router.get(
+  "/",
+  validateRequest(getAllCoursesValidationSchema),
+  courseController.getAllPublishedCourses,
+);
+
+router.get(
+  "/published/:courseId",
+  validateRequest(courseIdValidationSchema),
+  courseController.getPublishedCourseDetails,
+);
+
+// instructor route
 
 router.post(
   "/",

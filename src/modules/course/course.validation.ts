@@ -27,3 +27,15 @@ export const courseIdValidationSchema = z.object({
     courseId: z.string().regex(/^[0-9a-fA-F]{24}$/),
   }),
 });
+
+export const getAllCoursesValidationSchema = z.object({
+  query: z.object({
+    page: z.coerce.number().int().min(1).optional(),
+    limit: z.coerce.number().int().min(1).max(100).optional(),
+    searchTerm: z.string().optional(),
+    category: z.string().optional(),
+    level: z.enum(["beginner", "intermediate", "advanced"]).optional(),
+    sortBy: z.enum(["price", "createdAt"]).optional(),
+    sortOrder: z.enum(["asc", "desc"]).optional(),
+  }),
+});

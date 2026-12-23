@@ -15,3 +15,13 @@ export interface ICourse {
   instructor: Types.ObjectId;
   status: COURSE_STATUS;
 }
+
+export interface ICourseQuery {
+  page?: number;
+  limit?: number;
+  searchTerm?: string;
+  category?: string;
+  level?: "beginner" | "intermediate" | "advanced";
+  sortBy?: "price" | "createdAt";
+  sortOrder?: "asc" | "desc";
+}
