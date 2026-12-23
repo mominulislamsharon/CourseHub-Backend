@@ -5,6 +5,8 @@ import notFound from "./middlewares/notFound";
 import globalErrorHandler from "./middlewares/globalErrorHandler";
 import sendResponse from "./uitils/sendResponse";
 import authRouter from "./modules/auth/auth.route";
+import protectedRouter from "./routes/protected.route";
+import roleTestRouter from "./routes/roleTest.route";
 
 const app = express();
 
@@ -20,6 +22,8 @@ app.use(express.json());
 app.use(cookieParser());
 
 app.use("/api/auth", authRouter);
+app.use("/api", protectedRouter)
+app.use("/api/role-test", roleTestRouter);
 
 app.get("/", (req, res) => {
   sendResponse({
