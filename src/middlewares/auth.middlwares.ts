@@ -15,14 +15,12 @@ const authMiddlware = async (
   next: NextFunction,
 ) => {
   try {
-    // authorization header take token
-    const authHeader = req.headers.authorization;
+    // Get token from HTTP-only cookie
+    const token = req.cookies?.accessToken;
 
-    if (!authHeader || !authHeader.startsWith("Bearer")) {
+    if (!token) {
       throw new AppError(401, "You are not authorized");
     }
-
-    const token = authHeader.split(" ")[1];
 
     //take to jwt secret
     const secret = process.env.JWT_ACCESS_SECRET;
@@ -43,7 +41,7 @@ const authMiddlware = async (
 
     // blocked user checking
     if (user.isBlocked) {
-      throw new AppError(403, "Your account has beddn blocked");
+      throw new AppError(403, "Your account has been blocked");
     }
 
     // request add user information
