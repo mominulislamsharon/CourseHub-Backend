@@ -30,3 +30,12 @@ export const updateUserRoleValidationSchema = z.object({
     role: z.nativeEnum(USER_ROLE),
   }),
 });
+
+export const updateUserStatusValidationSchema = z.object({
+  params: z.object({
+    userId: z.string().min(1, "User ID is required"),
+  }),
+  body: z.object({
+    isBlocked: z.boolean(),
+  }),
+});

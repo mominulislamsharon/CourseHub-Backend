@@ -88,7 +88,35 @@ const updateUserRole = async (
   };
 };
 
+const updateUserStatus = async (
+  userId: string,
+  isBlocked: boolean,
+  currentAdminId: string,
+) => {
+  if (userId === currentAdminId) {
+    throw new AppError(400, "You cannot block your own account");
+  }
+
+  const user = await User.findById(userId);
+
+  if (!user) {
+    throw new AppError(404, "User not found");
+  }
+
+  user.isBlocked = isBlocked;
+  await user.save();
+
+  return {
+    id: user.id,
+    name: user.name,
+    email: user.email,
+    role: user.role,
+    isBlocked: user.isBlocked,
+  };
+};
+
 export default {
   getAllUsers,
   updateUserRole,
+  updateUserStatus,
 };

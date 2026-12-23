@@ -34,7 +34,29 @@ const updateUserRole = catchAsync(async (req: Request, res: Response) => {
   });
 });
 
+const updateUserStatus = catchAsync(async (req: Request, res: Response) => {
+  const userId = req.params.userId as string;
+  const { isBlocked } = req.body;
+
+  const result = await adminService.updateUserStatus(
+    userId,
+    isBlocked,
+    req.user!.userId,
+  );
+
+  sendResponse({
+    res,
+    statusCode: 200,
+    success: true,
+    message: isBlocked
+      ? "User blocked successfully"
+      : "User unblocked successfully",
+    data: result,
+  });
+});
+
 export default {
   getAllUsers,
   updateUserRole,
+  updateUserStatus,
 };

@@ -4,6 +4,7 @@ import validateRequest from "../../middlewares/validateRequest";
 import {
   getAllUsersValidationSchema,
   updateUserRoleValidationSchema,
+  updateUserStatusValidationSchema,
 } from "./admin.validation";
 import adminController from "./admin.controller";
 import authorizeRoles from "../../middlewares/authorizeRoles";
@@ -25,6 +26,14 @@ router.patch(
   authorizeRoles(USER_ROLE.ADMIN),
   validateRequest(updateUserRoleValidationSchema),
   adminController.updateUserRole,
+);
+
+router.patch(
+  "/users/:userId/status",
+  authMiddlware,
+  authorizeRoles(USER_ROLE.ADMIN),
+  validateRequest(updateUserStatusValidationSchema),
+  adminController.updateUserStatus,
 );
 
 export default router;
