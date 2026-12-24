@@ -45,8 +45,40 @@ const getSingleEnrollment = catchAsync(async (req: Request, res: Response) => {
   });
 });
 
+const cancelEnrollment = catchAsync(async (req: Request, res: Response) => {
+  const result = await enrollmentService.cancelEnrollment(
+    req.params.enrollmentId as string,
+    req.user!.userId,
+  );
+
+  sendResponse({
+    res,
+    statusCode: 200,
+    success: true,
+    message: "Enrollment cancelled successfully",
+    data: result,
+  });
+});
+
+const deleteEnrollment = catchAsync(async (req: Request, res: Response) => {
+  const result = await enrollmentService.deleteEnrollment(
+    req.params.enrollmentId as string,
+    req.user!.userId,
+  );
+
+  sendResponse({
+    res,
+    statusCode: 200,
+    success: true,
+    message: "Enrollment deleted successfully",
+    data: result,
+  });
+});
+
 export default {
   createEnrollment,
   getMyEnrollments,
   getSingleEnrollment,
+  cancelEnrollment,
+  deleteEnrollment,
 };

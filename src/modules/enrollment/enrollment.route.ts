@@ -22,6 +22,18 @@ router.post(
 
 router.get("/my-enrollments", enrollmentController.getMyEnrollments);
 
+router.patch(
+  "/:enrollmentId/cancel",
+  validateRequest(enrollmentIdValidationSchema),
+  enrollmentController.cancelEnrollment,
+);
+
+router.delete(
+  "/:enrollmentId",
+  validateRequest(enrollmentIdValidationSchema),
+  enrollmentController.deleteEnrollment,
+);
+
 router.get(
   "/:enrollmentId",
   validateRequest(enrollmentIdValidationSchema),
