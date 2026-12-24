@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { USER_ROLE } from "../user/user.interface";
+import { PAYMENT_TRANSACTION_STATUS } from "../payment/payment.interface";
 
 export const getAllUsersValidationSchema = z.object({
   query: z.object({
@@ -37,5 +38,15 @@ export const updateUserStatusValidationSchema = z.object({
   }),
   body: z.object({
     isBlocked: z.boolean(),
+  }),
+});
+
+export const getAllPaymentsValidationSchema = z.object({
+  query: z.object({
+    page: z.coerce.number().int().min(1).default(1),
+    limit: z.coerce.number().int().min(1).max(100).default(10),
+    searchTerm: z.string().optional(),
+    status: z.nativeEnum(PAYMENT_TRANSACTION_STATUS).optional(),
+    sortOrder: z.enum(["asc", "desc"]).default("desc"),
   }),
 });

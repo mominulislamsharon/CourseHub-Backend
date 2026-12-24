@@ -55,8 +55,21 @@ const updateUserStatus = catchAsync(async (req: Request, res: Response) => {
   });
 });
 
+const getAllPayments = catchAsync(async (req: Request, res: Response) => {
+  const result = await adminService.getAllPayments(req.query);
+
+  sendResponse({
+    res,
+    statusCode: 200,
+    success: true,
+    message: "Payments retrieved successfully",
+    data: result,
+  });
+});
+
 export default {
   getAllUsers,
   updateUserRole,
   updateUserStatus,
+  getAllPayments,
 };

@@ -1,4 +1,5 @@
 import AppError from "../../errors/AppError";
+import Payment from "../payment/payment.model";
 import { USER_ROLE } from "../user/user.interface";
 import User from "../user/user.model";
 import { IAdminUserQuery } from "./admin.interface";
@@ -115,8 +116,63 @@ const updateUserStatus = async (
   };
 };
 
+const getAllPayments = async (query: any) => {
+  const {
+    page = 1,
+    limit = 10,
+    searchTerm,
+    status,
+    sortOrder = "desc",
+  } = query;
+
+  const filter: any = {};
+
+  if (status) {
+    filter.status = status;
+  }
+
+  if (searchTerm) {
+    filter.transactionId = {
+      $regex: searchTerm,
+      $options: "i",
+    };
+  }
+
+  const skip = (page - 1) * limit;
+
+  const [payments, total] = await Promise.all([
+    Payment.find(filter)
+      .select("-gatewayResponse")
+      .populate("student", "name email")
+      .populate({
+        path: "enrollment",
+        select: "amount status paymentStatus course",
+        populate: {
+          path: "course",
+          select: "title category",
+        },
+      })
+      .sort({ createdAt: sortOrder === "asc" ? 1 : -1 })
+      .skip(skip)
+      .limit(limit),
+
+    Payment.countDocuments(filter),
+  ]);
+
+  return {
+    meta: {
+      page,
+      limit,
+      total,
+      totalPages: Math.ceil(total / limit),
+    },
+    payments,
+  };
+};
+
 export default {
   getAllUsers,
   updateUserRole,
   updateUserStatus,
+  getAllPayments,
 };

@@ -10,6 +10,7 @@ import roleTestRouter from "./routes/roleTest.route";
 import adminRouter from "./modules/admin/admin.route";
 import courseRouter from "./modules/course/course.route";
 import enrollmentRouter from "./modules/enrollment/enrollment.route";
+import paymentRouter from "./modules/payment/payment.route";
 
 const app = express();
 
@@ -22,6 +23,7 @@ app.use(
 );
 
 app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
 
 app.use("/api/auth", authRouter);
@@ -30,6 +32,7 @@ app.use("/api/role-test", roleTestRouter);
 app.use("/api/admin", adminRouter);
 app.use("/api/courses", courseRouter);
 app.use("/api/enrollments", enrollmentRouter);
+app.use("/api/payments", paymentRouter);
 
 app.get("/", (req, res) => {
   sendResponse({

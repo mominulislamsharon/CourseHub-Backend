@@ -20,7 +20,7 @@ const createEnrollment = async (courseId: string, studentId: string) => {
   });
 
   if (existingEnrollment) {
-    throw new AppError(404, "You have already enrolled in this course");
+    throw new AppError(409, "You have already enrolled in this course");
   }
 
   const enrollment = await Enrollment.create({
