@@ -11,6 +11,7 @@ import adminRouter from "./modules/admin/admin.route";
 import courseRouter from "./modules/course/course.route";
 import enrollmentRouter from "./modules/enrollment/enrollment.route";
 import paymentRouter from "./modules/payment/payment.route";
+import dashboardRouter from "./modules/dashboard/dashboard.route";
 
 const app = express();
 
@@ -33,6 +34,7 @@ app.use("/api/admin", adminRouter);
 app.use("/api/courses", courseRouter);
 app.use("/api/enrollments", enrollmentRouter);
 app.use("/api/payments", paymentRouter);
+app.use("/api/dashboard", dashboardRouter);
 
 app.get("/", (req, res) => {
   sendResponse({
