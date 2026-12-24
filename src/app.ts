@@ -9,6 +9,7 @@ import protectedRouter from "./routes/protected.route";
 import roleTestRouter from "./routes/roleTest.route";
 import adminRouter from "./modules/admin/admin.route";
 import courseRouter from "./modules/course/course.route";
+import enrollmentRouter from "./modules/enrollment/enrollment.route";
 
 const app = express();
 
@@ -28,6 +29,7 @@ app.use("/api", protectedRouter);
 app.use("/api/role-test", roleTestRouter);
 app.use("/api/admin", adminRouter);
 app.use("/api/courses", courseRouter);
+app.use("/api/enrollments", enrollmentRouter);
 
 app.get("/", (req, res) => {
   sendResponse({
